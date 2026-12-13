@@ -1,0 +1,98 @@
+{
+  "version": "synthetic-finance-v2-strict",
+  "seed": 42,
+  "settings": {
+    "seed": 42,
+    "embedding_backend": "tfidf",
+    "model_id": "intfloat/multilingual-e5-base",
+    "model_revision": null,
+    "reranker_backend": "heuristic",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "device": "cpu",
+    "batch_size": 16,
+    "max_length": 512,
+    "rrf_k": 60,
+    "pool_size": 100,
+    "reranker_count": 100,
+    "mmr_lambda": 0.75,
+    "diversity": "domain",
+    "lambda_min": 0.3,
+    "lambda_max": 0.9,
+    "ambiguity_threshold": 0.55,
+    "domain_aggregation": "max",
+    "adaptive_method": "relative",
+    "adaptive_threshold": 0.65,
+    "min_k": 2,
+    "max_k": 20,
+    "group_count": 12,
+    "routing": "soft",
+    "hierarchy": "metadata",
+    "graph_depth": 1,
+    "graph_limit": 8,
+    "group_min": 1,
+    "group_max": 5,
+    "context_window": 6,
+    "cache_enabled": false,
+    "token_budget": 4096,
+    "tokenizer_id": null,
+    "llm_provider": "mock",
+    "llm_base_url": "http://localhost:11434",
+    "llm_model": "qwen2.5:7b",
+    "allow_external_synthetic": false
+  },
+  "specs": [
+    {
+      "name": "reranker@20",
+      "strategy": "reranker",
+      "top_k": 20,
+      "flags": {}
+    },
+    {
+      "name": "reranker@50",
+      "strategy": "reranker",
+      "top_k": 50,
+      "flags": {}
+    },
+    {
+      "name": "reranker@100",
+      "strategy": "reranker",
+      "top_k": 100,
+      "flags": {}
+    },
+    {
+      "name": "rewrite@20",
+      "strategy": "rewrite",
+      "top_k": 20,
+      "flags": {}
+    },
+    {
+      "name": "full@20",
+      "strategy": "full",
+      "top_k": 20,
+      "flags": {}
+    },
+    {
+      "name": "without_preserve_interpretations",
+      "strategy": "full",
+      "top_k": 20,
+      "flags": {
+        "preserve_interpretations": false
+      }
+    },
+    {
+      "name": "without_coverage",
+      "strategy": "full",
+      "top_k": 20,
+      "flags": {
+        "coverage": false
+      }
+    }
+  ],
+  "selection": "Fixed defaults; no v2 test-driven tuning",
+  "limitations": [
+    "Only three independent template families in strict test",
+    "Strict test omits training/validation question types",
+    "CPU TF-IDF and heuristic reranker; byte-based token estimate",
+    "No real LLM or SQL accuracy evaluation"
+  ]
+}

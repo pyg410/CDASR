@@ -1,0 +1,59 @@
+# 아키텍처와 구현 범위
+
+## 설계
+
+비어 있는 저장소에서 시작했다. 요청의 디렉터리별 단일 클래스 구조 대신 `app`의 기능별 Python 모듈로 구성했다. 공통 계약은 Pydantic v2이고 BM25/TF-IDF/실모델·selection·pipeline을 분리하여 실험과 API가 같은 구현을 사용한다. 작은 모듈을 다수의 forwarding 파일로 분리하지 않았다.
+
+```mermaid
+flowchart LR
+    Q[Query + user session] --> I[Intent and rewrite]
+    ACL[Server-side access policy] --> R
+    I --> R[BM25 + vector + field paths]
+    R --> H[Soft or hard group routing]
+    H --> RR[Reranker]
+    RR --> A[Ambiguity and interpretation]
+    A --> M[MMR and adaptive K]
+    M --> G[Validated FK expansion]
+    G --> C[Greedy semantic coverage]
+    C --> B[Serialized prompt budget]
+    B --> O[Candidates or clarification]
+    C -->|one bounded fallback| R
+```
+
+fallback의 실제 구현은 저장된 global retrieval pool을 1회 재검토한다. 새 전체 검색 재실행이나 wall-clock deadline은 아직 구현하지 않았다. 따라서 화살표는 후보 확장 의미이며 반복 질의 생성이 아니다.
+
+## 모듈
+
+- models.py: catalog/columns/evaluation/request/settings/session 계약.
+- data.py: seed 기반 500/3k/10k/30k 카탈로그와 1,050개 기본 질문.
+- context.py: 약어 정규화, 최근 사용자 발화 상속, 명시적 수정·제외·전체 범위 처리.
+- retrieval.py: BM25, char TF-IDF fallback / SentenceTransformer, RRF, multi-path, metadata tags 또는 kmeans/agglomerative/DBSCAN, CrossEncoder 또는 heuristic rerank.
+- selection.py: MMR, score cutoff 7개 모드, ambiguity/clarification, semantic set cover, 직렬화 prompt budget.
+- graph.py: FK 검증·lineage·family 관계; JOIN 확장은 FK graph만 사용.
+- providers.py: deterministic mock, OpenAI-compatible/vLLM/Ollama JSON HTTP adapter, OpenSearch BM25 adapter, catalog ID 검증.
+- pipeline.py: 14개 전략, feature flags, actual stage counts, ACL filtered results, bounded result cache.
+- api.py: search/clarify/catalog/graph/benchmark/health/session reset.
+- benchmark: set metrics, checkpoints, sweep, ablation, robustness, concurrency, CI, report/plots.
+- dashboard: 7개 연구 화면.
+
+## 신뢰와 권한
+
+API가 받는 X-User-ID는 **로컬 데모 식별자**이고 인증 증명이 아니다. production에는 검증된 OIDC/session subject를 주입해야 한다. 클라이언트가 access level을 보낼 수 없고 공개 API는 public 테이블만 반환한다. 내부 Python `Engine.search(access=...)`는 신뢰된 호출자 전용이다. PK/FK/graph/context 및 domain summary에서 권한 없는 ID를 제거한다. 별도 권한의 cache key를 사용한다. 글로벌 인덱스 통계에는 전체 문서의 빈도 영향이 남으며 테넌트별 물리 인덱스 격리는 미구현이다.
+
+LLM metadata는 JSON 데이터이고 시스템 지시와 분리한다. Mock은 문자열을 실행하지 않으며 외부 호출은 기본 비활성이다. 실제 LLM prompt-injection 성공률을 시험한 것은 아니다. SQL 실행 경로는 없으므로 쓰기 SQL이나 실제 금융 데이터를 다루지 않는다.
+
+## 알려진 구현 한계
+
+- 6단계 concept→domain→type→grain→family→table 전체 DAG traversal은 미완료. metadata multi-tag/cluster group routing만 동작한다.
+- 그래프의 semantic/SQL co-occurrence edge 학습 및 관계 추론은 미완료. FK/lineage/family만 지원한다.
+- 기간·거래 상태 추출은 제한된 규칙. 모든 clarification slot에 대한 대화 state machine은 미완료.
+- information-gain 질문 선택은 uniform-prior log(option count) 근사. 실제 expected information gain 계산이 아니다.
+- min/max domain quota 중 최대 quota와 adaptive 대표 보존 구현. 일반적인 최소 quota 보장 알고리즘은 미완료.
+- ambiguity는 domain entropy와 명시적 slot 위주로 구성하며 OOD detector가 아니다. raw retrieval scores를 intent probability로 간주하지 않는다.
+- calibrated threshold는 validation sweep에서 선택한 cutoff를 뜻하고 확률 calibration은 아니다.
+- OpenSearch는 독립 lexical adapter이며 통합 Engine 선택 backend 연결은 미완료; Compose가 실행된 것으로 주장하지 않는다.
+- 모델 다운로드/실모델/CrossEncoder/LLM/실제 tokenizer 실행 검증은 NOT RUN.
+- benchmark API는 bounded synchronous 연구 endpoint이고 API 작업 중 다른 사용자 요청을 보장하는 운영 job queue는 없다.
+- API session memory는 single process이며 TTL/영속 저장/분산 잠금은 없다.
+- RRF와 multi-path는 CPU thread 병렬화, Python GIL 때문에 성능 향상 보장 없음.
+- budget packing은 byte 추정으로 보수적이다. Level 1 결과는 스키마 상세 확인 없이 SQL에 사용해서는 안 된다.

@@ -1,0 +1,1864 @@
+[
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000004",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000004",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000004",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000004",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000004",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000064",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000064",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000064",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000064",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000124",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000124",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000124",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000124",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000124",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000184",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000184",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000184",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000184",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000184",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000243",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000244",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000244",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000244",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000244",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000244",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000245",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000304",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000304",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000304",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000304",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000304",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000364",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000364",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000364",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000364",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000364",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000424",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000424",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000424",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000424",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000424",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000484",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000484",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000484",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000484",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000544",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000544",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000544",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000544",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000544",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000604",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000604",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000604",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000604",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000604",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000663",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000664",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000664",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000664",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000664",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000664",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000665",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000724",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000724",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000724",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000724",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000724",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000784",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000784",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000784",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000784",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000843",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000844",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000844",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000844",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000844",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000844",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000845",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000904",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000904",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000904",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000904",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 3,
+      "retained_groups": 3,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000963",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000964",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000964",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000964",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000964",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000964",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q000965",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q001024",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q001024",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "오픈뱅킹",
+      "table_sets": [
+        [
+          "다온_1_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q001024",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "타행환",
+      "table_sets": [
+        [
+          "다온_2_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q001024",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "자동이체",
+      "table_sets": [
+        [
+          "다온_4_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "strict",
+    "query_id": "strict_q001024",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "펌뱅킹",
+      "table_sets": [
+        [
+          "다온_5_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 2,
+      "retained_groups": 2,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "diagnostic",
+    "query_id": "q000245",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "diagnostic",
+    "query_id": "q000665",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "diagnostic",
+    "query_id": "q000845",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  },
+  {
+    "protocol": "diagnostic",
+    "query_id": "q000965",
+    "cause": "missing_from_reranked_pool",
+    "interpretation": {
+      "domain": "전자금융",
+      "table_sets": [
+        [
+          "다온_0_ledger"
+        ]
+      ]
+    },
+    "preservation": {
+      "requested_groups": 6,
+      "retained_groups": 6,
+      "overflow": false,
+      "scope": "retrieved interpretations only; not a catalog completeness guarantee"
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "catalog_size": 500,
+  "questions": 1050,
+  "seed": 42,
+  "splits": {
+    "train": 350,
+    "validation": 350,
+    "test": 350
+  }
+}

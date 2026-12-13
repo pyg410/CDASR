@@ -1,0 +1,6 @@
+{
+  "catalog_plus_engine_seconds": 0.16862475010566413,
+  "first_search_including_lazy_paths_ms": 105.7090419344604,
+  "warm_uncached_search_ms": 32.4996670242399,
+  "neural_model_load": "NOT RUN: tfidf backend"
+}

@@ -1,0 +1,268 @@
+{
+  "strict": {
+    "passed": true,
+    "missing_references": [],
+    "collisions": {
+      "template_family": {},
+      "table_family": {},
+      "surface_signature": {}
+    },
+    "counts": {
+      "train": 204,
+      "validation": 420,
+      "test": 426
+    },
+    "types": {
+      "train": [
+        "all_domains",
+        "comparison",
+        "exclusion",
+        "unanswerable"
+      ],
+      "validation": [
+        "alternative",
+        "ambiguous_type",
+        "context_switch",
+        "correction",
+        "hard_negative",
+        "ignore_context",
+        "single",
+        "variation"
+      ],
+      "test": [
+        "ambiguous_domain",
+        "ellipsis",
+        "multi_table",
+        "multi_turn",
+        "old_context",
+        "reuse",
+        "stale_conflict",
+        "wrong_previous"
+      ]
+    },
+    "independent_template_families": {
+      "train": 2,
+      "validation": 2,
+      "test": 3
+    }
+  },
+  "diagnostic": {
+    "passed": false,
+    "missing_references": [],
+    "collisions": {
+      "template_family": {
+        "explicit_count": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "domain_ambiguity": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "type_ambiguity": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "followup": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "dimension_join": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "unsupported": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "scope_set": [
+          "test",
+          "train",
+          "validation"
+        ]
+      },
+      "table_family": {},
+      "surface_signature": {
+        "<slot> <date> <slot> 이체 건수를 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> 이체 건수를 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 이체 처리 현황을 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "이체 건수는 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "아니, <slot> <date> <slot> 기준 이체 건수로 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<date> 이체 건수는 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "그것의 이체 건수는 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 연령대별 이체 금액을 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 일별 이체 건수를 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> 내일 비트코인 가격을 예측해 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> 모든 업무 채널의 이체 건수를 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot>과 <slot> 이체 건수를 비교해 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 제외 모든 업무 채널의 이체 건수를 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 요청 로그 말고 완료된 실제 거래 건수 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "이전 내용 무시. <slot> <date> <slot> 이체 건수를 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 고객 등급별 이체 금액을 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 이체 건수 건수를 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 은행별별 이체 금액을 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ],
+        "<slot> <date> <slot> 계좌별별 이체 금액을 <ask>": [
+          "test",
+          "train",
+          "validation"
+        ]
+      }
+    },
+    "counts": {
+      "train": 350,
+      "validation": 350,
+      "test": 350
+    },
+    "types": {
+      "train": [
+        "all_domains",
+        "alternative",
+        "ambiguous_domain",
+        "ambiguous_type",
+        "comparison",
+        "context_switch",
+        "correction",
+        "ellipsis",
+        "exclusion",
+        "hard_negative",
+        "ignore_context",
+        "multi_table",
+        "multi_turn",
+        "old_context",
+        "reuse",
+        "single",
+        "stale_conflict",
+        "unanswerable",
+        "variation",
+        "wrong_previous"
+      ],
+      "validation": [
+        "all_domains",
+        "alternative",
+        "ambiguous_domain",
+        "ambiguous_type",
+        "comparison",
+        "context_switch",
+        "correction",
+        "ellipsis",
+        "exclusion",
+        "hard_negative",
+        "ignore_context",
+        "multi_table",
+        "multi_turn",
+        "old_context",
+        "reuse",
+        "single",
+        "stale_conflict",
+        "unanswerable",
+        "variation",
+        "wrong_previous"
+      ],
+      "test": [
+        "all_domains",
+        "alternative",
+        "ambiguous_domain",
+        "ambiguous_type",
+        "comparison",
+        "context_switch",
+        "correction",
+        "ellipsis",
+        "exclusion",
+        "hard_negative",
+        "ignore_context",
+        "multi_table",
+        "multi_turn",
+        "old_context",
+        "reuse",
+        "single",
+        "stale_conflict",
+        "unanswerable",
+        "variation",
+        "wrong_previous"
+      ]
+    },
+    "independent_template_families": {
+      "train": 7,
+      "validation": 7,
+      "test": 7
+    }
+  }
+}

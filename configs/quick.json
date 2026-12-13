@@ -1,0 +1,1 @@
+{"seed":42,"embedding_backend":"tfidf","reranker_backend":"heuristic","cache_enabled":false,"pool_size":100,"reranker_count":100,"token_budget":4096,"adaptive_threshold":0.65,"mmr_lambda":0.75}

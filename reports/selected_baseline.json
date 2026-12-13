@@ -1,0 +1,5 @@
+{
+  "experiment": "reranker@50",
+  "selection_split": "validation",
+  "criterion": "max recall, max valid-set success, min candidates"
+}

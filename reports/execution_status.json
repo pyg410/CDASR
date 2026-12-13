@@ -1,0 +1,20 @@
+{
+  "core_tests": {
+    "status": "PASSED",
+    "tests": 38,
+    "warnings": [
+      "Starlette TestClient httpx deprecation",
+      "Pandas DataFrame.join suffix deprecation"
+    ]
+  },
+  "compose_syntax": "PASSED: docker compose config --quiet",
+  "docker_services": "NOT RUN: docker info returned nil server info; service availability not established",
+  "neural_embedding": "NOT RUN: optional models not installed/downloaded; explicit TF-IDF fallback selected",
+  "cross_encoder": "NOT RUN: heuristic surrogate selected",
+  "llm_rewrite_clarify": "NOT RUN: no actual endpoint configured",
+  "sql_execution": "SKIPPED: no real SQL generation provider",
+  "actual_tokenizer": "NOT RUN: UTF-8 byte upper-bound estimate used",
+  "strict_template_group_split": "PARTIAL: table families and group IDs separated, similar semantic templates remain",
+  "full_parameter_sweep": "NOT RUN: only lambda, adaptive threshold, ambiguity threshold sweep executed",
+  "exploratory_combinations": "POST-HOC: designed after observing test results"
+}
