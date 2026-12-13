@@ -5,7 +5,7 @@ from collections import OrderedDict
 from threading import RLock
 import numpy as np
 from app.models import Settings, SearchRequest, STRATEGIES
-from app.context import extract, rewrite, concepts
+from app.context import legacy_extract as extract, rewrite, concepts
 from app.retrieval import Retriever, ranks, rrf, scale, BM25, table_text
 from app.selection import mmr, dynamic_lambda, adaptive, detect, clarification, set_cover, table_concepts, TokenCounter, budget_context, metadata, interpretation_representatives
 from app.graph import build_graph, expand
@@ -16,20 +16,24 @@ class Engine:
     def __init__(self,tables,settings=None):
         self.settings=settings or Settings.from_env();self.tables=tables;self.lookup={t.table_id:i for i,t in enumerate(tables)}
         self.retriever=Retriever(tables,self.settings);self.graph,self.joins=build_graph(tables)
-        self.counter=TokenCounter(self.settings.tokenizer_id);self.provider=MockProvider() if self.settings.llm_provider=='mock' else JSONProvider(self.settings)
+        self.counter=TokenCounter(self.settings.tokenizer_id,self.settings.tokenizer_revision);self.provider=MockProvider() if self.settings.llm_provider=='mock' else JSONProvider(self.settings)
         self.cache=OrderedDict();self.lock=RLock()
     def prepare(self):
         self.retriever.multi_path('준비',list(range(len(self.tables)))); self.retriever.group_labels()
     def allowed(self,access):return [i for i,t in enumerate(self.tables) if t.access_level in access]
-    def search(self,request:SearchRequest,access=('public',)):
+    def search(self,request:SearchRequest,access=('public',),conversation=None):
+        if request.retrieval_strategy in ['full_v3','structured_baseline']:
+            from app.pipeline_v3 import search
+            return search(self,request,access,conversation)
         start=time.perf_counter();s=self.settings
+        self.provider.begin_request()
         if request.retrieval_strategy not in STRATEGIES:raise ValueError('Unknown strategy')
         if set(request.feature_flags)-set(FEATURES+['llm_rewrite','llm_clarify','original_parallel','group_quota']):raise ValueError('Unknown feature flag')
-        key=json.dumps([request.model_dump(),sorted(access),s.model_dump()],sort_keys=True)
-        if s.cache_enabled:
+        key=json.dumps([request.model_dump(),sorted(access),[(t.table_id,t.access_level) for t in self.tables],s.model_dump()],sort_keys=True)
+        if s.cache_enabled and s.retrieval_backend=='local':
             with self.lock:
                 if key in self.cache:
-                    result=copy.deepcopy(self.cache[key]);result['cache_hit']=True;result['total_latency_ms']=(time.perf_counter()-start)*1000;return result
+                    result=copy.deepcopy(self.cache[key]);result['cache_hit']=True;result['total_latency_ms']=(time.perf_counter()-start)*1000;result['llm_calls']=0;result['stage_metrics']=[];result['fallback_history']=[];return result
         method=request.retrieval_strategy
         flags={f:method=='full' for f in FEATURES}
         flags.update({f:True for f in ['reranker'] if method not in ['bm25','dense','hybrid']})
@@ -118,8 +122,12 @@ class Engine:
                       'scope':'retrieved interpretations only; not a catalog completeness guarantee'}
         selected=[{**metadata(self.tables[i],3,allowed_ids),'score':score_map.get(i,0),'selection_reason':'validated_fk_expansion' if i in expanded else 'semantic_cover' if flags['coverage'] else 'rank_or_diversity','diversity':reasons.get(i,{}).get('diversity',0)} for i in ids]
         result={'interpretation_preservation':preservation,'original_query':request.query,'rewritten_query':q,'extracted_intent':intent.model_dump(),'detected_domains':sorted(amb['domain_scores']),'domain_scores':amb['domain_scores'],'ambiguity_score':amb['score'],'ambiguity_status':amb['status'],'normalized_entropy':amb['normalized_entropy'],'selected_tables':selected,'selected_k':len(ids),'candidate_groups':interpretations,'alternative_interpretations':interpretations,'clarification_question':question,'clarification_options':options,'token_count':tokens,'llm_context':prompt,'stage_metrics':stages,'fallback_history':fallback,'missing_semantic_elements':missing,'cutoff':{k:v for k,v in (cutoff or {}).items() if k not in ['selected_candidates','rejected_candidates']},'dynamic_lambda':lam,'total_latency_ms':(time.perf_counter()-start)*1000,'cache_hit':False,'backend':s.embedding_backend,'reranker_backend':s.reranker_backend,'llm_calls':self.provider.calls,'action':'clarify' if question else 'abstain' if amb['status']=='UNANSWERABLE' or not ids else 'retrieve','rejected_candidates':[{'table_id':self.tables[i].table_id,'score':score_map.get(i,0),'reason':'token_budget' if i in pre_budget else 'selection_cutoff'} for i in pool if i not in ids]}
-        if s.cache_enabled:
+        if s.cache_enabled and s.retrieval_backend=='local':
             with self.lock:
                 self.cache[key]=copy.deepcopy(result)
                 while len(self.cache)>256:self.cache.popitem(last=False)
         return result
+
+    def close(self):
+        self.retriever.executor.shutdown(wait=True)
+        self.retriever.backend.close()

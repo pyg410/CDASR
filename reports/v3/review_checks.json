@@ -1,0 +1,62 @@
+[
+  {
+    "run": "quick",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "scale/500",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "scale/3000",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "scale/10000",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "scale/30000",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "ablation",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "diagnostics",
+    "queries": 60,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "contract_baseline",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "actual_tokens",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "seeds/42",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "seeds/61",
+    "queries": 49,
+    "changed_runtime_files": []
+  },
+  {
+    "run": "seeds/79",
+    "queries": 49,
+    "changed_runtime_files": []
+  }
+]

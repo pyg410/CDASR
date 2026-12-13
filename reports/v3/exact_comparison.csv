@@ -1,0 +1,2 @@
+pool_size,exact_count,greedy_count,same_cost,missing,scope
+5,2,2,True,[],single small synthetic pool; no global optimality claim

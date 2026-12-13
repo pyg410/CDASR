@@ -1,0 +1,14 @@
+{
+  "intfloat/multilingual-e5-base": {
+    "status": "EXECUTED",
+    "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"
+  },
+  "BAAI/bge-m3": {
+    "status": "EXECUTED",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "BAAI/bge-reranker-v2-m3": {
+    "status": "EXECUTED",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+  }
+}

@@ -1,0 +1,38 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+______________ test_metric_dimension_status_survive_domain_change ______________
+
+    def test_metric_dimension_status_survive_domain_change():
+        intent=extract('전자금융 기준으로 바꿔줘',[Turn(role='user',content='지난달 연령대별 오픈뱅킹 실패 이체 금액')])
+>       assert (intent.metric,intent.entity,intent.filters['status'])==('amount',['연령대'],'failed')
+E       AssertionError: assert ('count', [], None) == ('amount', ['연령대'], 'failed')
+E         
+E         At index 0 diff: 'count' != 'amount'
+E         Use -v to get more diff
+
+tests/test_v3_regressions.py:10: AssertionError
+_____________________ test_adaptive_can_preserve_mmr_order _____________________
+
+    def test_adaptive_can_preserve_mmr_order():
+>       result=adaptive([0,2,1],[1,.8,.9],min_k=3,max_k=3,preserve_order=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: adaptive() got an unexpected keyword argument 'preserve_order'
+
+tests/test_v3_regressions.py:13: TypeError
+_______________________ test_join_rejects_type_mismatch ________________________
+
+    def test_join_rejects_type_mismatch():
+        tables=generate_catalog();lookup={t.table_id:i for i,t in enumerate(tables)}
+        i,j=lookup['다온_1_ledger'],lookup['다온_customer']
+        next(c for c in tables[i].columns if c.physical_column_name=='customer_id').data_type='INTEGER'
+>       assert not build_graph(tables)[1].has_edge(i,j)
+E       assert not True
+E        +  where True = has_edge(1, 5)
+E        +    where has_edge = <networkx.classes.graph.Graph object at 0x10d0166c0>.has_edge
+
+tests/test_v3_regressions.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_v3_regressions.py::test_metric_dimension_status_survive_domain_change
+FAILED tests/test_v3_regressions.py::test_adaptive_can_preserve_mmr_order - T...
+FAILED tests/test_v3_regressions.py::test_join_rejects_type_mismatch - assert...
+3 failed in 0.97s

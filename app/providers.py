@@ -1,5 +1,6 @@
 """Optional providers. External transmission is disabled unless explicitly configured."""
 import json
+from contextvars import ContextVar
 import os
 from urllib.parse import urlparse
 import httpx
@@ -8,11 +9,18 @@ from app.context import extract
 
 class MockProvider:
     calls=0
+    def begin_request(self):pass
     def rewrite(self,query,history):return extract(query,history)
     def clarify(self,question,options):return question+' '+', '.join(options)
 
 class JSONProvider:
-    def __init__(self,settings):self.settings=settings;self.calls=0
+    def __init__(self,settings):
+        self.settings=settings;self._request_calls=ContextVar('provider_calls',default=0)
+    @property
+    def calls(self):return self._request_calls.get()
+    @calls.setter
+    def calls(self,value):self._request_calls.set(value)
+    def begin_request(self):self.calls=0
     def complete(self,system,payload):
         s=self.settings; local=urlparse(s.llm_base_url).hostname in ['localhost','127.0.0.1','::1']
         if not local and not s.allow_external_synthetic:raise ValueError('External LLM disabled; only explicitly allowed synthetic payloads may be sent')

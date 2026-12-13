@@ -1,0 +1,129 @@
+{
+  "version": "v3-compositional-holdout-1",
+  "query_sha256": "20a3ca0051338ee8723eb7f2ee55b38d8ba660ed01bfa9d42df3cd261db46cd0",
+  "settings": {
+    "seed": 42,
+    "embedding_backend": "tfidf",
+    "model_id": "intfloat/multilingual-e5-base",
+    "model_revision": null,
+    "reranker_backend": "heuristic",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "device": "cpu",
+    "batch_size": 16,
+    "max_length": 512,
+    "rrf_k": 60,
+    "pool_size": 100,
+    "reranker_count": 100,
+    "mmr_lambda": 0.75,
+    "diversity": "domain",
+    "lambda_min": 0.3,
+    "lambda_max": 0.9,
+    "ambiguity_threshold": 0.55,
+    "domain_aggregation": "max",
+    "adaptive_method": "relative",
+    "adaptive_threshold": 0.65,
+    "min_k": 2,
+    "max_k": 20,
+    "group_count": 12,
+    "routing": "soft",
+    "hierarchy": "metadata",
+    "graph_depth": 1,
+    "graph_limit": 8,
+    "group_min": 1,
+    "group_max": 5,
+    "context_window": 6,
+    "cache_enabled": false,
+    "token_budget": 8192,
+    "tokenizer_id": null,
+    "tokenizer_revision": null,
+    "reranker_revision": null,
+    "llm_provider": "mock",
+    "llm_base_url": "http://localhost:11434",
+    "llm_model": "qwen2.5:7b",
+    "allow_external_synthetic": false,
+    "initial_retrieval": "adaptive",
+    "v3_routing": "hard",
+    "group_reranking": "reserve",
+    "reranker_output": 100,
+    "selection_order": "constrained",
+    "lambda_mode": "fixed",
+    "max_retrieval_attempts": 2,
+    "search_deadline_ms": 10000.0,
+    "generation_reserve": 0,
+    "column_selection": true
+  },
+  "comparisons": [
+    {
+      "name": "current_bm25",
+      "strategy": "bm25"
+    },
+    {
+      "name": "current_dense",
+      "strategy": "dense"
+    },
+    {
+      "name": "current_hybrid_reranker",
+      "strategy": "reranker"
+    },
+    {
+      "name": "conversation_concat",
+      "strategy": "reranker",
+      "concat": true
+    },
+    {
+      "name": "rule_rewrite",
+      "strategy": "rewrite"
+    },
+    {
+      "name": "structured_fixed@1",
+      "strategy": "structured_baseline",
+      "k": 1
+    },
+    {
+      "name": "structured_fixed@2",
+      "strategy": "structured_baseline",
+      "k": 2
+    },
+    {
+      "name": "structured_fixed@5",
+      "strategy": "structured_baseline",
+      "k": 5
+    },
+    {
+      "name": "structured_fixed@10",
+      "strategy": "structured_baseline",
+      "k": 10
+    },
+    {
+      "name": "structured_fixed@20",
+      "strategy": "structured_baseline",
+      "k": 20
+    },
+    {
+      "name": "structured_domain",
+      "strategy": "structured_baseline",
+      "flags": {
+        "v3_routing": true
+      }
+    },
+    {
+      "name": "structured_per_group",
+      "strategy": "structured_baseline",
+      "flags": {
+        "v3_interpretation_index": true,
+        "v3_per_group": true
+      }
+    },
+    {
+      "name": "full_v2",
+      "strategy": "full"
+    },
+    {
+      "name": "full_v3",
+      "strategy": "full_v3"
+    }
+  ],
+  "tuning": "No test-driven tuning; defaults frozen before first holdout execution",
+  "scope": "22 authored operation groups; lexical collisions are audited, not hidden; not 50 independent families",
+  "baseline_reference": "structured_fixed@2 chosen before holdout execution; fixed-K sweep also reported"
+}

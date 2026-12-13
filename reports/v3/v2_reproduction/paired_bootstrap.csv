@@ -1,0 +1,8 @@
+experiment,reference,recall_delta,ci_low,ci_high
+full@20,reranker@100,0.8467741935483871,-0.11764705882352941,1.0
+reranker@100,reranker@100,0.0,0.0,0.0
+reranker@20,reranker@100,-0.03494623655913978,-0.2549019607843137,0.0
+reranker@50,reranker@100,0.0,0.0,0.0
+rewrite@20,reranker@100,0.8279569892473119,-0.2549019607843137,1.0
+without_coverage,reranker@100,0.803763440860215,-0.43137254901960786,1.0
+without_preserve_interpretations,reranker@100,0.8467741935483871,-0.11764705882352941,1.0

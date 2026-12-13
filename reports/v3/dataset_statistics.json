@@ -1,0 +1,14 @@
+{
+  "seed": 61,
+  "sha256": "20a3ca0051338ee8723eb7f2ee55b38d8ba660ed01bfa9d42df3cd261db46cd0",
+  "questions": 154,
+  "declared_operation_groups": 22,
+  "independence_limit": "22 compositional operation groups share primitives; 50 independent semantic families NOT achieved",
+  "split_counts": {
+    "train": 56,
+    "validation": 49,
+    "test": 49
+  },
+  "catalog_count": 500,
+  "transfer_count": 375
+}

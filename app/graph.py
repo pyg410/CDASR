@@ -7,11 +7,22 @@ def build_graph(tables):
     groups=defaultdict(list)
     for i,t in enumerate(tables):
         for fk in t.foreign_keys:
-            if fk['table'] not in lookup:continue
-            j=lookup[fk['table']]
-            if not any(c.physical_column_name==fk['column'] for c in t.columns):continue
-            if not any(c.physical_column_name==fk['reference_column'] and c.is_primary_key for c in tables[j].columns):continue
-            graph.add_edge(i,j,kind='fk',weight=1.,confidence=fk.get('confidence',1));joins.add_edge(i,j,**fk)
+            if fk.get('table') not in lookup:continue
+            j=lookup[fk['table']];target=tables[j]
+            source_columns=fk.get('columns',[fk.get('column')])
+            target_columns=fk.get('reference_columns',[fk.get('reference_column')])
+            source_map={c.physical_column_name:c for c in t.columns}
+            target_map={c.physical_column_name:c for c in target.columns}
+            if len(source_columns)!=len(target_columns) or not source_columns:continue
+            if not all(c in source_map for c in source_columns) or not all(c in target_map for c in target_columns):continue
+            if any(source_map[a].data_type.upper()!=target_map[b].data_type.upper() for a,b in zip(source_columns,target_columns)):continue
+            # A subset of a composite PK is not unique. Legacy scalar FKs remain valid.
+            unique=set(target.primary_keys) or {c.physical_column_name for c in target.columns if c.is_primary_key}
+            if set(target_columns)!=unique:continue
+            cardinality=fk.get('cardinality','many_to_one')
+            if cardinality not in ['many_to_one','one_to_one']:continue
+            graph.add_edge(i,j,kind='fk',weight=1.,confidence=fk.get('confidence',1))
+            joins.add_edge(i,j,**{**fk,'cardinality':cardinality,'validated':True})
         for tid in t.upstream_tables:
             if tid in lookup:graph.add_edge(i,lookup[tid],kind='lineage',weight=.6,confidence=.7)
         groups[t.table_family].append(i)
@@ -29,6 +40,7 @@ def expand(ids,intent,tables,join_graph,allowed,depth=1,limit=8):
             if any(any(e in c.semantic_type for c in tables[j].columns) for e in needed):
                 path=nx.shortest_path(join_graph,seed,j)
                 if all(x in allowed for x in path):
-                    for x in path:
-                        if x not in out and len(extra)<limit:out.append(x);extra.append(x)
+                    additions=[x for x in path if x not in out]
+                    if len(extra)+len(additions)<=limit:
+                        out.extend(additions);extra.extend(additions)
     return out,extra

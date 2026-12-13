@@ -38,3 +38,24 @@ api:
 	$(PY) -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 report:
 	$(PY) -m app.cli report
+
+.PHONY: benchmark-v3-quick benchmark-v3-full benchmark-v3-models benchmark-v3-scale benchmark-v3-ablation benchmark-v3-robustness benchmark-v3-sql report-v3
+benchmark-v3-quick:
+	$(PY) scripts/v3_benchmark.py quick
+benchmark-v3-full:
+	$(PY) scripts/v3_benchmark.py full
+	$(PY) scripts/v3_diagnostics.py
+	$(PY) scripts/v3_contract_baseline.py
+benchmark-v3-models:
+	$(PY) scripts/v3_models.py
+	$(PY) scripts/v3_tokens.py
+benchmark-v3-scale:
+	$(PY) scripts/v3_benchmark.py scale
+benchmark-v3-ablation:
+	$(PY) scripts/v3_benchmark.py ablation
+benchmark-v3-robustness:
+	$(PY) scripts/v3_benchmark.py robustness
+benchmark-v3-sql:
+	$(PY) scripts/v3_benchmark.py sql
+report-v3:
+	$(PY) scripts/v3_benchmark.py report

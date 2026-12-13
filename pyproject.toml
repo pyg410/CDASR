@@ -6,9 +6,9 @@ name = "cdasr-poc"
 version = "0.1.0"
 description = "Reproducible context-aware financial schema retrieval experiments"
 requires-python = ">=3.12"
-dependencies = ["numpy>=2,<3", "pandas>=2,<4", "scipy>=1.14,<2", "scikit-learn>=1.5,<2", "pydantic>=2,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "networkx>=3,<4", "httpx>=0.27,<1", "streamlit>=1.40,<2", "plotly>=5,<8", "matplotlib>=3.9,<4"]
+dependencies = ["numpy>=2,<3", "pandas>=2,<4", "scipy>=1.14,<2", "scikit-learn>=1.5,<2", "pydantic>=2,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "networkx>=3,<4", "httpx>=0.27,<1", "streamlit>=1.40,<2", "plotly>=5,<8", "matplotlib>=3.9,<4", "sqlglot>=30,<31"]
 [project.optional-dependencies]
-models = ["sentence-transformers>=3,<6", "transformers>=4,<6"]
+models = ["sentence-transformers>=3,<6", "transformers>=4.44,<5", "sentencepiece>=0.2,<1"]
 test = ["pytest>=8,<10"]
 [project.scripts]
 cdasr = "app.cli:main"

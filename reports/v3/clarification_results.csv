@@ -1,0 +1,7 @@
+unit,turn,slot,status,selected_k,correct_ledger
+가온,1,aggregation,NEEDS_CLARIFICATION,2,True
+가온,2,,READY_FOR_SQL,1,True
+누리,1,aggregation,NEEDS_CLARIFICATION,2,True
+누리,2,,READY_FOR_SQL,1,True
+다온,1,aggregation,NEEDS_CLARIFICATION,2,True
+다온,2,,READY_FOR_SQL,1,True

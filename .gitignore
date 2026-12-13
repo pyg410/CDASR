@@ -5,3 +5,6 @@ __pycache__/
 *.egg-info/
 artifacts/cache/
 datasets/*.jsonl
+
+# Public model caches are reproducible from pinned revisions.
+artifacts/hf/

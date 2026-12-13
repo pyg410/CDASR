@@ -1,0 +1,8 @@
+experiment,recall,candidate_count,interpretation_coverage
+reranker@20,0.0,0.0,0.0
+reranker@50,0.0,0.0,0.0
+reranker@100,0.0,0.0,0.0
+rewrite@20,0.0,0.0,0.0
+full@20,0.0,0.0,0.0
+without_preserve_interpretations,0.0,0.0,0.0
+without_coverage,0.0,0.0,0.0

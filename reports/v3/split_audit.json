@@ -1,0 +1,13 @@
+{
+  "collisions": {
+    "exact_query": {},
+    "normalized_query": {},
+    "template_group": {},
+    "table_family": {},
+    "source_family": {},
+    "conversation_pattern": {},
+    "paraphrase_family": {}
+  },
+  "passed": true,
+  "claim": "source/schema cohort split only when lexical collisions remain; semantic independence not certified"
+}

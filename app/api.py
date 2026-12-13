@@ -11,6 +11,8 @@ from app.models import SearchRequest, SessionState, Table, Evaluation, Turn
 from app.data import generate_catalog, load_jsonl
 from app.pipeline import Engine
 from app.selection import metadata
+from app.conversation import ConversationState, resolve
+from app.context import rewrite
 
 sessions={};session_locks={};benchmark_jobs={};session_lock=RLock();engine=None
 @asynccontextmanager
@@ -26,7 +28,7 @@ def identity(x_user_id:str=Header(default='demo',max_length=100)):
     # No request-controlled clearance: all API callers are public in this PoC.
     return x_user_id,('public',)
 
-def scoped_search(req,user,access):
+def scoped_search(req,user,access,conversation_override=None):
     if not req.session_id:
         return engine.search(req,access)
     key=(user,req.session_id)
@@ -37,7 +39,19 @@ def scoped_search(req,user,access):
         state=sessions.setdefault(key,SessionState(session_id=req.session_id))
         if not req.conversation_history:
             req=req.model_copy(update={'conversation_history':state.conversation_history[-50:]})
-        result=engine.search(req,access)
+        conversation=conversation_override
+        if conversation is None:
+            conversation=ConversationState.model_validate(state.structured_state).update(req.query) if state.structured_state else resolve(req.query,req.conversation_history)
+        result=engine.search(req,access,conversation=conversation)
+        state.structured_state=conversation.model_dump()
+        state.retrieval_configuration={k:v for k,v in req.model_dump().items() if k not in ['query','conversation_history']}
+        if result['clarification_question']:
+            state.pending_clarification={'clarification_id':uuid4().hex,'original_query':req.query,
+                'unresolved_slots':result['extracted_intent']['unresolved_slots'],
+                'selected_slot':result.get('clarification_slot') or next(iter(result['extracted_intent']['unresolved_slots']),'business_domain'),
+                'available_options':result['clarification_options'],'previous_intent':conversation.model_dump(),
+                'rejected_interpretations':state.rejected_interpretations,'retrieval_configuration':state.retrieval_configuration}
+        else:state.pending_clarification={}
         state.conversation_history=(req.conversation_history+[Turn(role='user',content=req.query)])[-50:]
         state.active_business_domains=result['extracted_intent']['business_domains']
         state.active_filters=result['extracted_intent']['filters']
@@ -48,9 +62,14 @@ def scoped_search(req,user,access):
         state.context_confidence=1-result['ambiguity_score']
         return result
 
+def public_result(result, debug):
+    return result if debug else {**result,'stage_metrics':[],'retrieval_trace':[],'rejected_candidates':[]}
+
 @app.post('/search')
 def search(req:SearchRequest,principal=Depends(identity)):
-    try:return scoped_search(req,*principal)
+    try:
+        result=scoped_search(req,*principal)
+        return public_result(result,req.debug)
     except ValueError as exc:raise HTTPException(422,str(exc)) from exc
 
 class ClarifyRequest(BaseModel):
@@ -65,9 +84,21 @@ def clarify(req:ClarifyRequest,principal=Depends(identity)):
     with lock:
         state=sessions.get(key)
         if state is None:raise HTTPException(404,'Session not found')
-        previous=next((t.content for t in reversed(state.conversation_history) if t.role=='user'),'')
+        pending=state.pending_clarification
+        if not pending:raise HTTPException(409,'No pending clarification')
+        conversation=ConversationState.model_validate(pending['previous_intent'])
+        is_new=any(x in req.answer for x in ['새 주제','새로운 질문','초기화','무시'])
+        conversation.update(req.answer,None if is_new else pending['selected_slot'])
         state.clarification_history.append(req.answer)
-        return scoped_search(SearchRequest(query=previous+' '+req.answer,session_id=req.session_id),user,access)
+        config=pending['retrieval_configuration']
+        # Preserve request configuration. Legacy strategies receive a canonical
+        # intent query, never a concatenation of the original ambiguous question.
+        query=req.answer
+        if config.get('retrieval_strategy') not in ['full_v3','structured_baseline']:
+            intent=conversation.intent()
+            query=rewrite(req.answer,intent)+' '+{'count':'건수','amount':'금액','rate':'비율'}[intent.metric]
+        result=scoped_search(SearchRequest(query=query,conversation_history=state.conversation_history,**config),user,access,conversation)
+        return public_result(result,config.get('debug',False))
 
 @app.delete('/sessions/{session_id}')
 def reset(session_id:str,principal=Depends(identity)):

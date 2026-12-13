@@ -1,0 +1,76 @@
+{
+  "quick": {
+    "status": "EXECUTED",
+    "output": "reports/v3",
+    "note": "See manifests for actual sample counts; not a claim all requested comparisons ran"
+  },
+  "scale": {
+    "status": "EXECUTED",
+    "output": "reports/v3",
+    "note": "See manifests for actual sample counts; not a claim all requested comparisons ran"
+  },
+  "robustness": {
+    "status": "EXECUTED",
+    "output": "reports/v3",
+    "note": "See manifests for actual sample counts; not a claim all requested comparisons ran"
+  },
+  "full": {
+    "status": "EXECUTED",
+    "output": "reports/v3",
+    "note": "See manifests for actual sample counts; not a claim all requested comparisons ran"
+  },
+  "ablation": {
+    "status": "EXECUTED",
+    "output": "reports/v3",
+    "note": "See manifests for actual sample counts; not a claim all requested comparisons ran"
+  },
+  "overall": {
+    "status": "PARTIAL",
+    "note": "See docs/v3_requirements_traceability.md; not all requested experiments or algorithms are complete"
+  },
+  "llm_sql_execution": {
+    "status": "SKIPPED",
+    "reason": "No SQL-generation LLM configured; semantic fixture execution is separate"
+  },
+  "opensearch_service": {
+    "status": "NOT_RUN",
+    "reason": "Docker daemon unavailable; only HTTP transport contract tests executed"
+  },
+  "independent_50_families": {
+    "status": "NOT_IMPLEMENTED",
+    "actual_operation_groups": 22,
+    "test_groups": 7
+  },
+  "five_unseen_protocols": {
+    "status": "NOT_RUN"
+  },
+  "xquad": {
+    "status": "NOT_IMPLEMENTED"
+  },
+  "semantic_sql_contracts": {
+    "status": "EXECUTED",
+    "rows": 10
+  },
+  "model_smoke": {
+    "intfloat/multilingual-e5-base": {
+      "status": "EXECUTED",
+      "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"
+    },
+    "BAAI/bge-m3": {
+      "status": "EXECUTED",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "BAAI/bge-reranker-v2-m3": {
+      "status": "EXECUTED",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    }
+  },
+  "calibration": {
+    "status": "PARTIAL",
+    "reason": "Fitted train and selected threshold on validation; test has zero ambiguity positives"
+  },
+  "report": {
+    "status": "EXECUTED",
+    "source": "Existing measurements only"
+  }
+}

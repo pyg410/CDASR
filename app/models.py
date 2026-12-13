@@ -1,6 +1,6 @@
 """Validated public data contracts. Evaluation labels never enter SearchRequest."""
 from typing import Literal
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 
 DOMAINS = ['전자금융','오픈뱅킹','타행환','당행 이체','자동이체','펌뱅킹','예약이체','요구불예금','정기예금','적금','대출','고객','계좌','카드','외환','정산','FDS','AML','마이데이터','인증','채널','공통 코드','회계','데이터웨어하우스']
 TRANSFER = DOMAINS[:7]
@@ -99,6 +99,10 @@ class Evaluation(BaseModel):
 
 class Settings(BaseModel):
     seed: int = 42
+    retrieval_backend: Literal['local','opensearch'] = 'local'
+    opensearch_url: str = 'http://localhost:9200'
+    opensearch_index: str = 'synthetic-schema-v3'
+    opensearch_filter: Literal['metadata','ids'] = 'metadata'
     embedding_backend: Literal['tfidf','sentence_transformers'] = 'tfidf'
     model_id: str = 'intfloat/multilingual-e5-base'
     model_revision: str | None = None
@@ -131,10 +135,28 @@ class Settings(BaseModel):
     cache_enabled: bool = True
     token_budget: int = Field(default=4096, ge=1)
     tokenizer_id: str | None = None
+    tokenizer_revision: str | None = None
+    reranker_revision: str | None = None
     llm_provider: str = 'mock'
     llm_base_url: str = 'http://localhost:11434'
     llm_model: str = 'qwen2.5:7b'
     allow_external_synthetic: bool = False
+    initial_retrieval: Literal['global','global_plus','group_rrf','adaptive'] = 'adaptive'
+    v3_routing: Literal['flat','post','hard','soft','beam','hybrid'] = 'hard'
+    group_reranking: Literal['global','group','fusion','reserve','threshold'] = 'reserve'
+    reranker_output: int = Field(default=100,ge=1)
+    selection_order: Literal['adaptive_mmr','mmr_adaptive','dynamic_stop','constrained','coverage','fixed'] = 'constrained'
+    lambda_mode: Literal['fixed','linear','piecewise'] = 'fixed'
+    max_retrieval_attempts: int = Field(default=2,ge=1,le=5)
+    search_deadline_ms: float = Field(default=1000,gt=0)
+    generation_reserve: int = Field(default=0,ge=0)
+    column_selection: bool = True
+    @model_validator(mode='after')
+    def check_ranges(self):
+        if self.min_k>self.max_k:raise ValueError('min_k must not exceed max_k')
+        if not 0<=self.lambda_min<=self.lambda_max<=1:raise ValueError('Invalid lambda bounds')
+        if not 0<=self.group_min<=self.group_max:raise ValueError('Invalid group quotas')
+        return self
     @classmethod
     def from_env(cls):
         import os, json
@@ -145,7 +167,7 @@ class Settings(BaseModel):
                 except ValueError: values[key] = v
         return cls(**values)
 
-STRATEGIES = ['bm25','dense','hybrid','reranker','rewrite','multi_path','hierarchical','fixed_mmr','adaptive','dynamic_mmr','ambiguity','graph','coverage','full']
+STRATEGIES = ['bm25','dense','hybrid','reranker','rewrite','multi_path','hierarchical','fixed_mmr','adaptive','dynamic_mmr','ambiguity','graph','coverage','full','full_v3','structured_baseline']
 class SearchRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     query: str = Field(min_length=1,max_length=8000)
@@ -171,3 +193,6 @@ class SessionState(BaseModel):
     clarification_history: list[str] = Field(default_factory=list)
     explicit_user_constraints: dict = Field(default_factory=dict)
     context_confidence: float = 0
+    structured_state: dict = Field(default_factory=dict)
+    pending_clarification: dict = Field(default_factory=dict)
+    retrieval_configuration: dict = Field(default_factory=dict)

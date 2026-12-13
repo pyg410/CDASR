@@ -13,7 +13,7 @@ def domains_in(text):
     # Generic account/customer references are entities, not transfer scope.
     return [d for d in DOMAINS if d in text and d not in ['고객','계좌','채널','공통 코드']]
 
-def extract(query, history=(), window=6):
+def legacy_extract(query, history=(), window=6):
     q=normalize(query); explicit=domains_in(q); inherited=[]; overridden=[]
     old=''; prior=[]
     if not any(x in q for x in ['무시','새 주제','새로운 질문']):
@@ -48,3 +48,10 @@ def concepts(intent):
     for entity in intent.entity:
         result.add({'은행':'은행명','계좌':'계좌 식별자'}.get(entity,entity))
     return result
+
+
+def extract(query, history=(), window=6):
+    from app.conversation import resolve
+    intent=resolve(query,history,window).intent()
+    intent.overridden_context=legacy_extract(query,history,window).overridden_context
+    return intent

@@ -1,0 +1,40 @@
+{
+  "metric_context_loss": {
+    "observed": "count",
+    "expected": "amount"
+  },
+  "dimension_context_loss": {
+    "observed": [],
+    "expected": [
+      "연령대"
+    ]
+  },
+  "status_context_loss": {
+    "observed": null,
+    "expected": "failed"
+  },
+  "mmr_order_overwritten": {
+    "observed": [
+      0,
+      1,
+      2
+    ],
+    "expected": [
+      0,
+      2,
+      1
+    ]
+  },
+  "join_type_mismatch_accepted": {
+    "observed": true,
+    "expected": false
+  },
+  "coverage_cutoff_is_passthrough": {
+    "observed": [
+      0,
+      1,
+      2
+    ],
+    "expected": "semantic requirements needed; not an independent cutoff"
+  }
+}

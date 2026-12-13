@@ -58,3 +58,4 @@ urllib3==2.8.0
 uvicorn==0.56.0
 websockets==17.4
 setuptools==84.2.1
+sqlglot==30.40.0

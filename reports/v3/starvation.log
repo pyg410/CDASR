@@ -1,0 +1,45 @@
+{
+  "catalog": 10000,
+  "transfer_tables": 3991,
+  "legacy_top100_domains": [
+    "전자금융"
+  ],
+  "results": [
+    {
+      "strategy": "global",
+      "groups": 25,
+      "covered_groups": 1,
+      "group_recall": 0.04,
+      "candidate_count": 100,
+      "latency_ms": 31.716000055894256,
+      "scored_tables": 9242
+    },
+    {
+      "strategy": "global_plus",
+      "groups": 25,
+      "covered_groups": 25,
+      "group_recall": 1.0,
+      "candidate_count": 100,
+      "latency_ms": 40.43704201467335,
+      "scored_tables": 9242
+    },
+    {
+      "strategy": "group_rrf",
+      "groups": 25,
+      "covered_groups": 25,
+      "group_recall": 1.0,
+      "candidate_count": 92,
+      "latency_ms": 40.79158301465213,
+      "scored_tables": 9242
+    },
+    {
+      "strategy": "adaptive",
+      "groups": 25,
+      "covered_groups": 25,
+      "group_recall": 1.0,
+      "candidate_count": 92,
+      "latency_ms": 42.13791689835489,
+      "scored_tables": 9242
+    }
+  ]
+}

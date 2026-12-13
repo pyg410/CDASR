@@ -21,6 +21,8 @@ def main():
     tables=load_jsonl(path,Table) if path.exists() else generate_catalog(SIZES[args.size],args.seed)
     engine=Engine(tables,settings);engine.prepare()
     if args.command=='index':
+        if settings.retrieval_backend=='opensearch':
+            engine.retriever.backend.index_tables(tables);engine.close();print('OpenSearch index updated; remote cache disabled');return
         Path('artifacts').mkdir(exist_ok=True);Path('artifacts/index.json').write_text(json.dumps({'tables':len(tables),'build_s':engine.retriever.build_seconds,'backend':settings.embedding_backend}));print('Index validated; serving process rebuilds in memory');return
     queries=load_jsonl('datasets/evaluation.jsonl',Evaluation) if Path('datasets/evaluation.jsonl').exists() else generate_evaluation(tables,args.questions,args.seed)
     if args.limit:queries=[q for split in ['train','validation','test'] for q in [x for x in queries if x.split==split][:args.limit]]

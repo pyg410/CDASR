@@ -1,0 +1,13 @@
+............................................                             [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/park/project/CDASR/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_checkpoint.py::test_resume_and_configuration_mismatch
+tests/test_checkpoint.py::test_resume_and_configuration_mismatch
+  /Users/park/project/CDASR/benchmark/runner.py:84: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+    aligned=g.set_index('query_id').join(base[['recall']],rsuffix='_baseline',how='inner')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+44 passed, 3 warnings in 8.16s

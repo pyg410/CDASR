@@ -1,0 +1,11 @@
+case,expected,actual,passed,evaluation_kind
+ledger_count,3,3,True,semantic_contract_only
+request_duplicate,6,6,True,semantic_contract_only
+request_dedup,3,3,True,semantic_contract_only
+daily_sum,3,3,True,semantic_contract_only
+daily_rows,2,2,True,semantic_contract_only
+monthly_sum,3,3,True,semantic_contract_only
+overlap_dedup,3,3,True,semantic_contract_only
+failed_count,1,1,True,semantic_contract_only
+multi_hop,50,50.0,True,semantic_contract_only
+many_to_many_inflation,40,40.0,True,semantic_contract_only

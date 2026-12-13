@@ -1,0 +1,3 @@
+model,threshold,train_n,validation_n,test_n,test_positives,brier,ece,precision,recall,f1,limitation
+logistic,0.1,56,49,49,0,1.2073821942875539e-05,0.0032367662448310667,0.0,,,Test has no ambiguity positives; discrimination NOT VERIFIED
+gradient_boosting,0.1,56,49,49,0,5.1719533616977945e-06,0.002274192903361053,0.0,,,Test has no ambiguity positives; discrimination NOT VERIFIED

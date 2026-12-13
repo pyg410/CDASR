@@ -1,0 +1,4 @@
+experiment,reference,recall_delta,ci_low,ci_high,queries,groups
+full_v2,structured_fixed@2,0.08333333333333333,0.0,0.25,49,7
+full_v3,structured_fixed@2,0.16666666666666666,0.0,0.3333333333333333,49,7
+structured_fixed@2,structured_fixed@2,0.0,0.0,0.0,49,7

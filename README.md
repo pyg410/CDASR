@@ -83,3 +83,27 @@ OpenSearch는 loopback으로 제한한 개발 서비스다. `app.providers.OpenS
 ```
 
 [후속 보고서](reports/v2/report.md), [분할 감사](reports/v2/split_audit.json), [사전 고정 구성](reports/v2/protocol.json). 500개 테이블의 엄격 분리 시험과 전체 유형 진단을 따로 기록한다. 모호한 해석별 최소 메타데이터 예약과 개별 업무 집계 범위 검증을 추가했다. 기존 `reports/final_report.md`는 수정 전 v1 결과다.
+
+## v3 연구 개선 경로
+
+v1/v2 결과를 보존하고 `full_v3` 및 `structured_baseline` 경로를 추가했다. v3는 구조화 문맥, 해석별 초기 후보, 사전 routing, semantic contract 및 실제 직렬화 예산을 사용한다. 전체 v3 요청의 구현 상태는 **PARTIAL**이며 모델 smoke와 SQL 계약 실행을 end-to-end SQL 정확도로 해석하지 않는다.
+
+- [검토](docs/v3_review.md) · [아키텍처](docs/v3_architecture.md) · [알고리즘](docs/v3_algorithm_design.md)
+- [평가 프로토콜](docs/v3_evaluation_protocol.md) · [한계](docs/v3_known_limitations.md) · [요구사항 추적](docs/v3_requirements_traceability.md)
+- [측정 보고서](reports/v3/final_report.md) · [실행 상태](reports/v3/execution_status.json)
+
+```bash
+make setup
+make test
+make benchmark-v3-quick
+make benchmark-v3-full
+make benchmark-v3-scale
+make benchmark-v3-ablation
+make benchmark-v3-robustness
+make benchmark-v3-sql    # fixture semantic contracts; LLM SQL generation 아님
+make report-v3
+# 선택: .venv에 pip/uv로 '.[models]' 설치 후 공개 모델 다운로드 필요
+make benchmark-v3-models
+```
+
+모든 새 결과는 `reports/v3/`에 저장한다. 실제 모델은 pinned revision을 사용하며 CPU 실행이 오래 걸릴 수 있다. 실험별 코드/설정은 해당 manifest를 확인한다.

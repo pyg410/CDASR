@@ -2,6 +2,7 @@
 import re
 import time
 from collections import Counter, defaultdict
+from threading import RLock
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from scipy import sparse
@@ -35,12 +36,16 @@ class BM25:
         self.postings=defaultdict(list)
         for i,c in enumerate(counts):
             for w,tf in c.items(): self.postings[w].append((i,tf))
-    def score(self,query):
+    def score(self,query,allowed=None):
         scores=np.zeros(self.n)
+        permitted=set(allowed) if allowed is not None else None
         for word in set(tokenize(query)):
             posting=self.postings.get(word,[])
             if not posting: continue
-            ids,tf=np.array(posting).T; idf=np.log(1+(self.n-len(ids)+.5)/(len(ids)+.5))
+            df=len(posting)
+            if permitted is not None:posting=[(i,tf) for i,tf in posting if i in permitted]
+            if not posting:continue
+            ids,tf=np.array(posting).T; idf=np.log(1+(self.n-df+.5)/(df+.5))
             scores[ids]+=idf*tf*(self.k1+1)/(tf+self.k1*(1-self.b+self.b*self.length[ids]/self.avg))
         return scores
 
@@ -65,6 +70,8 @@ class Retriever:
     def __init__(self,tables,settings):
         start=time.perf_counter(); self.tables=tables; self.settings=settings; self.n=len(tables)
         texts=[table_text(t) for t in tables]; self.bm25=BM25(texts)
+        from app.backends import LocalRetrievalBackend,OpenSearchRetrievalBackend
+        self.backend=LocalRetrievalBackend(self.bm25) if settings.retrieval_backend=='local' else OpenSearchRetrievalBackend(tables,settings.opensearch_url,settings.opensearch_index,settings.opensearch_filter)
         self.vectorizer=TfidfVectorizer(analyzer='char',ngram_range=(2,4),max_features=40000,sublinear_tf=True,dtype=np.float32)
         self.lexical=self.vectorizer.fit_transform(texts)
         self.model=None; self.cross_encoder=None
@@ -77,8 +84,8 @@ class Retriever:
         else: self.embeddings=self.lexical
         if settings.reranker_backend=='cross_encoder':
             from sentence_transformers import CrossEncoder
-            self.cross_encoder=CrossEncoder(settings.reranker_model,device=settings.device,max_length=settings.max_length)
-        self.fields={}; self.groups=None
+            self.cross_encoder=CrossEncoder(settings.reranker_model,revision=settings.reranker_revision,device=settings.device,max_length=settings.max_length)
+        self.fields={}; self.groups=None;self.init_lock=RLock()
         self.executor=ThreadPoolExecutor(max_workers=4)
         self.build_seconds=time.perf_counter()-start
     def dense(self,q):
@@ -87,14 +94,15 @@ class Retriever:
             return self.embeddings@v
         return (self.lexical@self.vectorizer.transform([q]).T).toarray().ravel()
     def retrieve(self,q,method,allowed):
-        if method=='bm25': return self.bm25.score(q)
+        if method=='bm25': return self.backend.score(q,allowed)
         if method=='dense': return self.dense(q)
-        a=self.executor.submit(self.bm25.score,q); b=self.executor.submit(self.dense,q)
+        a=self.executor.submit(self.backend.score,q,allowed); b=self.executor.submit(self.dense,q)
         return rrf([ranks(a.result(),allowed,self.settings.pool_size),ranks(b.result(),allowed,self.settings.pool_size)],self.n,self.settings.rrf_k)
     def multi_path(self,q,allowed):
         # Built before serving concurrent requests by Engine.prepare().
-        if not self.fields: self.fields={f:BM25([table_text(t,f) for t in self.tables]) for f in ['name','description','column_name','column_description','domain','questions']}
-        jobs=[self.executor.submit(index.score,q) for index in self.fields.values()]
+        with self.init_lock:
+            if not self.fields: self.fields={f:BM25([table_text(t,f) for t in self.tables]) for f in ['name','description','column_name','column_description','domain','questions']}
+        jobs=[self.executor.submit(index.score,q) for index in self.fields.values()] if self.settings.retrieval_backend=='local' else [self.executor.submit(self.backend.score,q,allowed,f) for f in self.fields]
         rankings=[ranks(j.result(),allowed,self.settings.pool_size) for j in jobs]
         hypothetical=q+' 거래 식별자 거래 일자 이체 금액 고객 식별자'
         rankings.append(ranks(self.dense(hypothetical),allowed,self.settings.pool_size))
@@ -143,3 +151,18 @@ class Retriever:
                 for entity in intent.entity:scores[j]+=.2*any(entity in c.semantic_type for c in t.columns)
         order=np.argsort(-scores,kind='stable')
         return [ids[i] for i in order],scores[order]
+
+    def retrieve_subset(self,q,method,allowed):
+        ids=np.asarray(allowed,dtype=int);out=np.zeros(self.n)
+        if not len(ids):return out
+        lexical=self.backend.score(q,list(ids))
+        if method=='bm25':return lexical
+        if self.model:
+            vector=self.model.encode([('query: ' if 'e5' in self.settings.model_id else '')+q],normalize_embeddings=True)[0]
+            out[ids]=self.embeddings[ids]@vector
+        else:out[ids]=(self.lexical[ids]@self.vectorizer.transform([q]).T).toarray().ravel()
+        if method=='dense':return out
+        # Do not assign evidence to arbitrary zero-score tails.
+        a=[int(i) for i in ranks(lexical,ids) if lexical[i]>0]
+        b=[int(i) for i in ranks(out,ids) if out[i]>0]
+        return rrf([a,b],self.n,self.settings.rrf_k)
